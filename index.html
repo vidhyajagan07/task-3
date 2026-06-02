@@ -1,217 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Willow Bakehouse | Local Bakery in Your Neighborhood</title>
-    <meta
-      name="description"
-      content="Willow Bakehouse is a neighborhood bakery offering fresh bread, cakes, sandwiches and catering for local events."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="page-header">
-      <div class="container header-inner">
-        <a class="brand" href="#home">Willow Bakehouse</a>
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#menu">Menu</a>
-          <a href="#testimonials">Reviews</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a class="button button-primary" href="#contact">Order Now</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sunshine Bakery & Café | Fresh Daily in Austin</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefaf5;
+      color: #2e241f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 20px 0;
+      background-color: #fefaf5;
+      border-bottom: 1px solid #f3e7de;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #c26e3c;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2e241f;
+      transition: color 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #c26e3c;
+    }
+
+    /* buttons & utility */
+    .btn-primary {
+      display: inline-block;
+      background-color: #c26e3c;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary:hover {
+      background-color: #a4582c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(194, 110, 60, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #c26e3c;
+      color: #c26e3c;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #c26e3c;
+      color: white;
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 60px 0 40px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-content h1 {
+      font-size: 3.4rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: #2e241f;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #5e4b3e;
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-image {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 32px;
+      object-fit: cover;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+    }
+
+    /* section styling */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      text-align: center;
+      margin-bottom: 50px;
+      font-weight: 600;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #c26e3c;
+      margin: 12px auto 0;
+      border-radius: 3px;
+    }
+
+    /* menu cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: transform 0.25s;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+    }
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-info {
+      padding: 20px;
+    }
+    .card-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .price {
+      color: #c26e3c;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin: 12px 0;
+    }
+    .card-info p {
+      color: #5e4b3e;
+    }
+
+    /* about + gallery */
+    .about-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    .about-text p {
+      margin-bottom: 20px;
+      color: #3e2c22;
+    }
+
+    .gallery {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: 0.2s;
+    }
+
+    /* testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .testimonial-card {
+      background: white;
+      padding: 28px 24px;
+      border-radius: 28px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .testimonial-card i {
+      font-size: 2rem;
+      color: #c26e3c;
+      margin-bottom: 18px;
+    }
+    .testimonial-card p {
+      font-style: italic;
+      margin: 16px 0;
+    }
+    .client-name {
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* contact + map */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .contact-info {
+      flex: 1;
+      background: white;
+      padding: 32px;
+      border-radius: 28px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .contact-info h3, .map-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .contact-detail i {
+      font-size: 1.4rem;
+      width: 32px;
+      color: #c26e3c;
+    }
+    .whatsapp-btn {
+      background-color: #25D366;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .whatsapp-btn:hover {
+      background-color: #1da15a;
+    }
+    .call-btn {
+      background-color: #2e241f;
+      margin-left: 12px;
+    }
+    .map-box {
+      flex: 1;
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+    }
+
+    /* contact form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #e2d4cb;
+      border-radius: 28px;
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+    }
+    .form-group textarea {
+      resize: vertical;
+    }
+    button[type="submit"] {
+      width: 100%;
+    }
+
+    footer {
+      background: #2e241f;
+      color: #f0e2d8;
+      text-align: center;
+      padding: 32px 0;
+      margin-top: 20px;
+    }
+    .social-icons a {
+      color: #f0e2d8;
+      margin: 0 12px;
+      font-size: 1.4rem;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .social-icons a:hover {
+      color: #c26e3c;
+    }
+
+    /* mobile responsiveness */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero-content h1 {
+        font-size: 2.3rem;
+      }
+      .hero-content p {
+        max-width: 100%;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+      .about-wrap {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">☀️ Sunshine Bakery</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home">
+    <div class="container hero">
+      <div class="hero-content">
+        <h1>Freshly baked joy, <br>every single day.</h1>
+        <p>Artisan bread, organic coffee, and sweet treats made from scratch in the heart of Austin. Taste the warmth of homemade goodness.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn-primary">Explore Our Menu</a>
+          <a href="tel:+15551234567" class="btn-outline"><i class="fas fa-phone-alt"></i> Call Now</a>
+        </div>
       </div>
-    </header>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format" alt="Fresh croissants and coffee">
+      </div>
+    </div>
+  </section>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Fresh bakery for local customers</p>
-            <h1>Build trust with a warm, modern bakery website.</h1>
-            <p>
-              Willow Bakehouse serves handcrafted bread, pastries, coffee and custom cakes for neighborhood families, offices, and events.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#menu">View Menu</a>
-              <a class="button button-secondary" href="#contact">Contact Us</a>
-            </div>
-            <div class="hero-stats">
-              <div>
-                <strong>20+</strong>
-                <span>Daily fresh items</span>
-              </div>
-              <div>
-                <strong>4.9/5</strong>
-                <span>Customer rating</span>
-              </div>
-            </div>
-          </div>
-          <div class="hero-image">
-            <img
-              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
-              alt="Fresh bakery bread and pastries"
-            />
+  <!-- Menu / offerings -->
+  <section id="menu" style="background-color: #fff7f0;">
+    <div class="container">
+      <h2 class="section-title">Our Signature Bites</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=600&auto=format" alt="Crossaint">
+          <div class="card-info">
+            <h3>Butter Croissant</h3>
+            <p>Flaky, golden, and layered with premium French butter.</p>
+            <div class="price">$4.50</div>
           </div>
         </div>
-      </section>
-
-      <section class="highlights">
-        <div class="container highlights-grid">
-          <article>
-            <h3>Fresh daily</h3>
-            <p>We bake every morning with locally sourced ingredients so every loaf and pastry tastes like home.</p>
-          </article>
-          <article>
-            <h3>Easy ordering</h3>
-            <p>Call, WhatsApp, or visit in person. We make event orders and cake requests simple.</p>
-          </article>
-          <article>
-            <h3>Trusted by locals</h3>
-            <p>People love our friendly service, reliable opening hours, and consistent quality.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="about">
-        <div class="container section-grid">
-          <div class="section-media">
-            <img
-              src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=900&q=80"
-              alt="Bakery storefront and cozy cafe interior"
-            />
-          </div>
-          <div class="section-copy">
-            <span class="eyebrow">About Willow Bakehouse</span>
-            <h2>Local bakery that feels like home</h2>
-            <p>
-              Willow Bakehouse is a community bakery located in the heart of the neighborhood. We help busy customers find fresh breakfast, lunch, and celebration treats without the wait.
-            </p>
-            <ul class="feature-list">
-              <li>Daily artisan bread and seasonal pastries</li>
-              <li>Custom cakes for birthdays, weddings, and events</li>
-              <li>Delivery available for local offices and homes</li>
-            </ul>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1586444248902-2f0ed6e54473?w=600&auto=format" alt="Flat White">
+          <div class="card-info">
+            <h3>Honey Lavender Latte</h3>
+            <p>House-made lavender syrup + espresso, steamed oat milk.</p>
+            <div class="price">$5.25</div>
           </div>
         </div>
-      </section>
-
-      <section class="section" id="menu">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow">Menu highlights</span>
-            <h2>Delicious choices made easy</h2>
-            <p>From freshly baked sourdough to sweet treats and savory sandwiches, customers can quickly find what they want.</p>
-          </div>
-          <div class="cards-grid">
-            <article class="card">
-              <h3>Signature sourdough</h3>
-              <p>Crispy crust, chewy crumb, made every morning from scratch.</p>
-            </article>
-            <article class="card">
-              <h3>Cupcakes & cakes</h3>
-              <p>Custom designs, birthday favorites, and celebration orders delivered on time.</p>
-            </article>
-            <article class="card">
-              <h3>Breakfast box</h3>
-              <p>Perfect for meetings or families: croissant, coffee, and fresh fruit.</p>
-            </article>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1624374055292-d1a6d7f9497f?w=600&auto=format" alt="Sandwich">
+          <div class="card-info">
+            <h3>Morning B.E.C Toast</h3>
+            <p>Bacon, egg, cheddar, spicy aioli on sourdough.</p>
+            <div class="price">$8.90</div>
           </div>
         </div>
-      </section>
-
-      <section class="section testimonials" id="testimonials">
-        <div class="container">
-          <div class="section-heading">
-            <span class="eyebrow">Customer reviews</span>
-            <h2>People love Willow Bakehouse</h2>
-            <p>Trusted by neighborhood customers for quality, speed, and friendly service.</p>
-          </div>
-          <div class="testimonials-grid">
-            <blockquote>
-              <p>"The best bread in town. The website makes it easy for me to see the menu and place my order quickly."</p>
-              <footer>— Sarah K.</footer>
-            </blockquote>
-            <blockquote>
-              <p>"Our office orders breakfast every Friday. The website shows everything clearly and helped us pick the perfect catering package."</p>
-              <footer>— Amit R.</footer>
-            </blockquote>
-            <blockquote>
-              <p>"I booked a cake in minutes with the contact form, and the team delivered a beautiful design on schedule."</p>
-              <footer>— Priya M.</footer>
-            </blockquote>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1587314168485-5c8f17d0ed6a?w=600&auto=format" alt="Cinnamon roll">
+          <div class="card-info">
+            <h3>Sticky Bun</h3>
+            <p>Pecans, caramel glaze, gooey center — a local legend.</p>
+            <div class="price">$5.00</div>
           </div>
         </div>
-      </section>
+      </div>
+    </div>
+  </section>
 
-      <section class="section contact" id="contact">
-        <div class="container contact-grid">
+  <!-- About + Gallery (visuals) -->
+  <section id="about">
+    <div class="container about-wrap">
+      <div class="about-text">
+        <h3>Family-owned bakery since 2012</h3>
+        <p>Sunshine Bakery started as a small neighborhood dream. We wake up at 4 AM every day to handcraft sourdough, pastries and cakes with locally sourced ingredients. Our team believes that a perfect cup of coffee and a warm smile can turn any day around.</p>
+        <p>Stop by for the cozy vibes, free Wi-Fi, and the smell of fresh cinnamon rolls. We serve breakfast, lunch, and weekend brunch that keeps Austin coming back.</p>
+        <p><i class="fas fa-heart" style="color:#c26e3c;"></i> 100% organic flour | Ethical coffee beans | Gluten-free options</p>
+      </div>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1607478900766-7c820a0413e6?w=400&auto=format" alt="Bakery interior">
+        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400&auto=format" alt="Fresh bread">
+        <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&auto=format" alt="Coffee bar">
+        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=400&auto=format" alt="Cupcakes">
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section style="background-color: #fef3e8;">
+    <div class="container">
+      <h2 class="section-title">What our customers say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <p>"Best almond croissant in town! The atmosphere is so warm, and they remembered my name after the second visit. Feels like family."</p>
+          <div class="client-name">— Sarah M.</div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <p>"Professional website, easy to find their menu. I ordered via WhatsApp and my sandwich was ready in 10 min. Love this place!"</p>
+          <div class="client-name">— David K.</div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <p>"The lavender latte is pure heaven. Their attention to detail, from the website to the ceramic mugs, shows real passion."</p>
+          <div class="client-name">— Jessica L.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Map + form -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Visit or get in touch</h2>
+      <div class="contact-flex">
+        <div class="contact-info">
+          <h3><i class="fas fa-store"></i> Sunshine Bakery</h3>
+          <div class="contact-detail">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 East 6th Street, Austin, TX 78701</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-phone-alt"></i>
+            <span><a href="tel:+15125551234" style="color:#2e241f; text-decoration:none;">+1 (512) 555-0123</a></span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-envelope"></i>
+            <span>hello@sunshinebakery.com</span>
+          </div>
+          <div class="contact-detail">
+            <i class="fas fa-clock"></i>
+            <span>Mon-Sat: 7:00 AM – 6:00 PM <br> Sun: 8:00 AM – 3:00 PM</span>
+          </div>
           <div>
-            <span class="eyebrow">Get in touch</span>
-            <h2>Ready to order or ask a question?</h2>
-            <p>Use the form or call us directly. We’re open every day from 7am to 7pm.</p>
-            <div class="contact-info">
-              <div>
-                <strong>Address</strong>
-                <p>32 Willow Street, Downtown</p>
-              </div>
-              <div>
-                <strong>Phone</strong>
-                <p><a href="tel:+1234567890">+1 234 567 890</a></p>
-              </div>
-              <div>
-                <strong>WhatsApp</strong>
-                <p><a href="https://wa.me/1234567890" target="_blank" rel="noreferrer">Chat on WhatsApp</a></p>
-              </div>
-            </div>
+            <a href="https://wa.me/15125551234?text=Hello%21%20I%27d%20like%20to%20place%20an%20order%20or%20ask%20about%20the%20menu." class="btn-primary whatsapp-btn" style="background:#25D366; margin-right: 10px;"><i class="fab fa-whatsapp"></i> WhatsApp order</a>
+            <a href="tel:+15125551234" class="btn-primary call-btn"><i class="fas fa-phone"></i> Call us</a>
           </div>
-          <form class="contact-form" action="https://formspree.io/f/{your-form-id}" method="POST">
-            <label>
-              Name
-              <input type="text" name="name" placeholder="Your name" required />
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" placeholder="Your email" required />
-            </label>
-            <label>
-              Message
-              <textarea name="message" rows="5" placeholder="Tell us what you need"></textarea>
-            </label>
-            <button type="submit" class="button button-primary">Send Message</button>
-          </form>
         </div>
-        <div class="container map-wrapper">
-          <iframe
-            title="Willow Bakehouse location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.5139482462935!2d-122.41941528467666!3d37.77492927975905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064d0d4bf5f%3A0x23a0c9f6888c68c2!2sSan+Francisco%2C+CA!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      </section>
-    </main>
 
-    <footer class="footer">
-      <div class="container footer-inner">
-        <p>© 2026 Willow Bakehouse. Fresh bakery website built for local customer trust.</p>
-        <div class="footer-links">
-          <a href="#home">Home</a>
-          <a href="#menu">Menu</a>
-          <a href="#contact">Contact</a>
+        <div class="map-box">
+          <h3 style="padding: 20px 20px 0 20px;">Find us</h3>
+          <!-- Google Maps embed (no API key required, simple location embed) -->
+          <iframe src="https://maps.google.com/maps?q=123+East+6th+Street+Austin+TX&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
         </div>
       </div>
-    </footer>
 
-    <script src="script.js"></script>
-  </body>
+      <!-- contact form : bonus feature -->
+      <div style="margin-top: 48px; background: white; padding: 32px; border-radius: 28px; box-shadow: 0 6px 14px rgba(0,0,0,0.03);">
+        <h3 style="font-size: 1.6rem; margin-bottom: 18px;">Send us a message</h3>
+        <form id="demoContactForm">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Email address" required>
+          </div>
+          <div class="form-group">
+            <textarea rows="3" placeholder="Tell us what you'd like to order or ask..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: auto; padding: 12px 28px;">Send Message ➤</button>
+        </form>
+        <p style="margin-top: 16px; font-size:0.85rem; color:#5e4b3e;"><i class="fas fa-lock"></i> We’ll reply within 2 hours during business hours</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="social-icons">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+    <p style="margin: 20px 0 8px;">© 2026 Sunshine Bakery & Café – fresh from our heart to yours.</p>
+    <p>📍 Austin, TX | (512) 555-0123</p>
+  </div>
+</footer>
+
+<!-- Simple form alert (demo backend simulation) -->
+<script>
+  const contactForm = document.getElementById('demoContactForm');
+  if(contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      alert(`✨ Thanks ${name}! This is a demo submission. In a real scenario, the message would be sent directly to Sunshine Bakery’s email. They will reach out shortly. ☕️`);
+      contactForm.reset();
+    });
+  }
+</script>
+</body>
 </html>
-
-
